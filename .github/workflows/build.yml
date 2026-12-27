@@ -31,11 +31,12 @@ jobs:
 
       - name: Build APK
         run: |
-          cd extracted/TasykilAI_Android
+          cd extracted/TasykilAI_Android_Online
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TasykilAI-APK
-          path: extracted/TasykilAI_Android/app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/TasykilAI_Android_Online/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
